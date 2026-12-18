@@ -1,0 +1,26 @@
+name: Python CI Pipeline
+
+on:
+  push:
+    branches: [ "task2-learning" ]
+  pull_request:
+    branches: [ "task2-learning" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python application
+        run: python app.py
+
+      - name: Check Python syntax
+        run: python -m py_compile app.py
